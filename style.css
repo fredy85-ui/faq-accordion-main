@@ -1,0 +1,138 @@
+/* =========================
+   FONTS (LOCAL)
+========================= */
+
+@font-face{
+  font-family: 'WorkSans';
+  src: url('./assets/fonts/WorkSans-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face{
+  font-family: 'WorkSans';
+  src: url('./assets/fonts/WorkSans-Italic-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+}
+
+
+/* =========================
+   VARIABLES
+========================= */
+
+:root{
+
+  /* Layout */
+  --mobile-width: 23.4375rem;   /* 375px */
+  --desktop-width: 64rem;       /* 1024px */
+
+  /* Spacing */
+  --padding-y:clamp(1.5rem , 3vw , 2rem) ;
+  --padding-x:clamp(1rem , 3vw , 1.5rem) ;
+  --gap: 1.5rem;
+
+  /* Colors */
+  --color-white: hsl(0, 100%, 100%);
+  --color-purple-100: hsl(275, 100%, 97%);
+  --color-purple-600: hsl(292, 16%, 49%);
+  --color-purple-950: hsl(292, 42%, 14%);
+
+  /* Typography */
+  --font-family-body: 'WorkSans', sans-serif;
+  --font-size-reguar:clamp(0.94rem, 2vw , 1.25rem);
+  --font-size-semi:clamp(1.1rem, 2vw , 1.5rem);
+  --font-size-title:clamp(2rem, 4vw , 4rem);
+
+  /* Font weights */
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+}
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+ul {
+    list-style: none;
+}
+img{
+    display: block;
+}
+
+body{
+    font-family: var(--font-family-body);
+}
+
+.main{
+    background-image:url(assets/images/background-pattern-mobile.svg) ;
+    background-repeat: no-repeat;
+    background-size: 100% auto;
+    background-color: var(--color-purple-100);
+    padding: 9rem 1.5rem;
+}
+.faq{
+    display: flex;
+    flex-direction: column;
+    background: var(--color-white);
+    margin: 0 auto;
+    padding-inline: var(--padding-x); 
+    padding-block-start: var(--padding-y); 
+    max-width: 45rem;  
+    border-radius: 1rem; 
+}
+.faq__title{
+    display: flex;
+    gap: 1rem;
+    color: var(--color-purple-950);
+    font-size: var(--font-size-title); 
+}
+.faq__title img{
+    width: 10%;  
+}
+.faq__list{
+    display: flex;
+    flex-direction: column;
+}
+.faq__item{
+    padding-block: var(--padding-y);
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+}
+.faq__item:not(:first-child){
+    border-top: 0.125rem solid var(--color-purple-100); 
+
+}
+
+.faq__question{
+    font-size: var(--font-size-semi);
+    color: var(--color-purple-950);
+    font-weight: var(--font-weight-semibold);
+    display: flex;
+    text-align: left;
+    gap: var(--gap);
+    width: 100%;
+    justify-content: space-between;
+    outline: none;
+    border: none;
+    background-color: var(--color-white);
+}
+.faq__answer{
+    color: var(--color-purple-600); 
+    font-size: var(--font-size-reguar);
+    display: none; 
+}
+.activate{
+    display: block !important;
+}
+
+@media (min-width:40rem) {
+    .main{
+        background-image: url(assets/images/background-pattern-desktop.svg);
+    }
+}
